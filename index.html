@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Academia SportFitness | Saúde e Qualidade de Vida em Pindamonhangaba - SP</title>
+  <meta name="description" content="Academia SportFitness no Cidade Jardim em Pindamonhangaba - SP. Mais de 7 anos promovendo saúde e qualidade de vida. Avaliação 4,9 estrelas no Google!" />
+  
+  <!-- Google Fonts: Inter & Montserrat para títulos fortes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome para ícones modernos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Montserrat', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#0F2C59',      /* Azul Marinho Profundo da Logo */
+              royal: '#163A70',     /* Azul Royal Escuro */
+              blue: '#1D5B9E',      /* Azul Vibrante */
+              lightBlue: '#3B82F6', /* Azul Destaque */
+              ice: '#F4F6F9',       /* Cinza Gelo / Fundo Suave */
+              silver: '#CBD5E1',    /* Prata da borda da logo */
+              slate: '#1E293B',     /* Cinza Chumbo para textos */
+            }
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -5px rgba(15, 44, 89, 0.08)',
+            'glow': '0 10px 25px -5px rgba(29, 91, 158, 0.35)',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-brand-ice text-brand-slate antialiased selection:bg-brand-navy selection:text-white overflow-x-hidden">
+
+  <!-- =========================================================
+       NAVBAR FIXA
+  ========================================================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo Oficial (logo.png com fallback fiel em SVG) -->
+        <a href="#inicio" class="flex items-center gap-3 group focus:outline-none">
+          <div class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border-2 border-brand-silver shadow-md bg-white flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105">
+            <img 
+              src="logo.png" 
+              alt="Logo Academia SportFitness" 
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; document.getElementById('logo-fallback-nav').classList.remove('hidden');"
+            />
+            <!-- Fallback SVG fiel à identidade visual caso logo.png ainda não esteja na pasta -->
+            <div id="logo-fallback-nav" class="hidden w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-slate-200 via-white to-slate-300 p-1 text-center">
+              <span class="font-display font-black text-[11px] sm:text-[13px] leading-none tracking-tighter text-brand-navy">SPORT</span>
+              <div class="w-8 h-[2px] bg-brand-blue my-0.5 rounded-full"></div>
+              <span class="font-display font-extrabold text-[8px] sm:text-[9px] leading-none tracking-tight text-brand-royal">FITNESS</span>
+            </div>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-black text-lg sm:text-xl tracking-tight text-brand-navy leading-none">
+              SPORT<span class="text-brand-blue">FITNESS</span>
+            </span>
+            <span class="text-[11px] font-medium text-slate-500 tracking-wide mt-0.5">
+              Pindamonhangaba • SP
+            </span>
+          </div>
+        </a>
+
+        <!-- Links Desktop -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-700">
+          <a href="#inicio" class="hover:text-brand-blue transition-colors">Início</a>
+          <a href="#sobre" class="hover:text-brand-blue transition-colors">Sobre</a>
+          <a href="#diferenciais" class="hover:text-brand-blue transition-colors">Diferenciais</a>
+          <a href="#horarios" class="hover:text-brand-blue transition-colors">Horários</a>
+          <a href="#modalidades" class="hover:text-brand-blue transition-colors">Treinos</a>
+          <a href="#avaliacoes" class="hover:text-brand-blue transition-colors">Avaliações</a>
+          <a href="#localizacao" class="hover:text-brand-blue transition-colors">Localização</a>
+        </nav>
+
+        <!-- Botão CTA Desktop + Menu Mobile -->
+        <div class="flex items-center gap-3">
+          <a 
+            href="https://wa.me/5512992181576?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20aula%20experimental%20na%20Academia%20SportFitness." 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="hidden sm:inline-flex items-center gap-2 bg-brand-navy hover:bg-brand-blue text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-glow transition-all duration-300 transform hover:-translate-y-0.5"
+          >
+            <i class="fa-brands fa-whatsapp text-lg text-emerald-400"></i>
+            <span>Agendar Aula Experimental</span>
+          </a>
+
+          <!-- Botão Hambúrguer Mobile -->
+          <button 
+            id="mobile-menu-btn" 
+            aria-label="Abrir menu de navegação"
+            class="lg:hidden p-2.5 rounded-xl text-brand-navy hover:bg-slate-100 focus:outline-none transition-colors"
+          >
+            <i class="fa-solid fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Dropdown Mobile -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 shadow-xl">
+      <div class="flex flex-col space-y-2 text-base font-semibold text-slate-700">
+        <a href="#inicio" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-brand-ice hover:text-brand-navy">Início</a>
+        <a href="#sobre" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-brand-ice hover:text-brand-navy">Sobre a Academia</a>
+        <a href="#diferenciais" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-brand-ice hover:text-brand-navy">Diferenciais</a>
+        <a href="#horarios" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-brand-ice hover:text-brand-navy">Horários de Funcionamento</a>
+        <a href="#modalidades" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-brand-ice hover:text-brand-navy">Planos e Treinos</a>
+        <a href="#avaliacoes" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-brand-ice hover:text-brand-navy">Avaliações (4,9 ★)</a>
+        <a href="#localizacao" class="mobile-link px-3 py-2.5 rounded-xl hover:bg-brand-ice hover:text-brand-navy">Localização e Contato</a>
+        <div class="pt-2">
+          <a 
+            href="https://wa.me/5512992181576?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20aula%20experimental%20na%20Academia%20SportFitness." 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="flex items-center justify-center gap-2 w-full bg-brand-navy text-white font-bold py-3.5 px-4 rounded-xl shadow-md"
+          >
+            <i class="fa-brands fa-whatsapp text-xl text-emerald-400"></i>
+            <span>Agendar Aula Experimental</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       HERO SECTION
+  ========================================================== -->
+  <section id="inicio" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 bg-brand-navy text-white overflow-hidden">
+    <!-- Imagem de Fundo com Sobreposição Azul Marinho Profundo -->
+    <div class="absolute inset-0 z-0">
+      <img 
+        src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1920&q=80" 
+        alt="Treino na Academia SportFitness" 
+        class="w-full h-full object-cover object-center opacity-25"
+        onerror="this.style.display='none'"
+      />
+      <div class="absolute inset-0 bg-gradient-to-br from-brand-navy via-brand-navy/95 to-brand-blue/85"></div>
+      <!-- Detalhes geométricos sutis -->
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-brand-lightBlue/20 rounded-full blur-3xl"></div>
+      <div class="absolute bottom-0 left-10 w-72 h-72 bg-white/5 rounded-full blur-2xl"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Coluna Principal de Texto -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <!-- Badges de Credibilidade -->
+          <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2.5 mb-6">
+            <span class="inline-flex items-center gap-1.5 bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-full">
+              <i class="fa-solid fa-star text-amber-400"></i>
+              <span>4,9 ★ no Google (77 avaliações)</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 bg-brand-blue/40 backdrop-blur-md border border-blue-300/30 text-blue-100 text-xs sm:text-sm font-semibold px-3.5 py-1.5 rounded-full">
+              <i class="fa-solid fa-award text-blue-300"></i>
+              <span>+7 Anos no Cidade Jardim</span>
+            </span>
+          </div>
+
+          <h1 class="font-display font-black text-3xl sm:text-5xl lg:text-6xl leading-tight tracking-tight mb-6">
+            Promovemos <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-200 to-blue-400">Saúde e Qualidade</span> de vida!
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-200 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+            Sua academia completa no coração do <strong>Cidade Jardim em Pindamonhangaba</strong>. Ambiente climatizado, instrutores atenciosos que acompanham sua evolução de perto e mensalidade justa que cabe no seu bolso.
+          </p>
+
+          <!-- Botões de Ação -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a 
+              href="https://wa.me/5512992181576?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20quero%20conhecer%20a%20Academia%20SportFitness!" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-base px-7 py-4 rounded-2xl shadow-lg shadow-emerald-950/30 transition-all duration-300 transform hover:-translate-y-0.5"
+            >
+              <i class="fa-brands fa-whatsapp text-2xl"></i>
+              <span>Falar no WhatsApp</span>
+            </a>
+
+            <a 
+              href="#horarios" 
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 text-white border border-white/25 font-semibold text-base px-7 py-4 rounded-2xl backdrop-blur-sm transition-all duration-300"
+            >
+              <i class="fa-regular fa-clock text-blue-300"></i>
+              <span>Ver Horários</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Card de Status ao Vivo & Destaque -->
+        <div class="lg:col-span-5">
+          <div class="bg-white/10 backdrop-blur-lg border border-white/20 rounded-3xl p-6 sm:p-8 shadow-2xl">
+            <div class="flex items-center justify-between border-b border-white/15 pb-5 mb-5">
+              <div class="flex items-center gap-3.5">
+                <div class="w-14 h-14 rounded-2xl bg-white p-1.5 shadow-md flex items-center justify-center shrink-0">
+                  <img 
+                    src="logo.png" 
+                    alt="SportFitness" 
+                    class="w-full h-full object-contain rounded-xl"
+                    onerror="this.style.display='none'; document.getElementById('logo-fallback-hero').classList.remove('hidden');"
+                  />
+                  <div id="logo-fallback-hero" class="hidden text-center">
+                    <span class="font-display font-black text-xs text-brand-navy block leading-none">SPORT</span>
+                    <span class="font-display font-bold text-[9px] text-brand-blue block">FITNESS</span>
+                  </div>
+                </div>
+                <div>
+                  <h2 class="font-display font-bold text-lg text-white">Academia SportFitness</h2>
+                  <p class="text-xs text-blue-200">@sportfacademia • Cidade Jardim</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Indicador Dinâmico de Status no Hero -->
+            <div id="hero-status-box" class="bg-brand-royal/80 border border-white/15 rounded-2xl p-4 mb-5">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs uppercase tracking-wider font-bold text-blue-200">Status Agora</span>
+                <span id="hero-status-badge" class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-1 rounded-full bg-slate-700 text-white">
+                  <span class="w-2 h-2 rounded-full bg-slate-400"></span> Verificando...
+                </span>
+              </div>
+              <p id="hero-status-detail" class="text-sm text-white font-medium mt-1">
+                Consultando horário de funcionamento...
+              </p>
+            </div>
+
+            <!-- Resumo Rápido -->
+            <ul class="space-y-3 text-sm text-slate-200">
+              <li class="flex items-start gap-3">
+                <i class="fa-solid fa-location-dot text-blue-300 mt-1"></i>
+                <span>Av. Dr. André Andrade Ribeiro de Almeida, 345 - Cidade Jardim, Pindamonhangaba - SP</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <i class="fa-solid fa-wind text-blue-300"></i>
+                <span>Ambiente fresco com Big Climatizador</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <i class="fa-solid fa-hand-holding-dollar text-blue-300"></i>
+                <span>Mensalidade acessível sem taxas abusivas</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       BARRA DE NÚMEROS & CREDIBILIDADE
+  ========================================================== -->
+  <section class="relative z-20 -mt-8 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-white rounded-3xl shadow-soft border border-slate-100 p-6 sm:p-8 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+      <div class="p-2">
+        <div class="text-2xl sm:text-3xl font-display font-black text-brand-navy flex items-center justify-center gap-1.5">
+          <span>4,9</span>
+          <i class="fa-solid fa-star text-amber-400 text-xl sm:text-2xl"></i>
+        </div>
+        <p class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Nota no Google (77 avaliações)</p>
+      </div>
+      <div class="p-2 border-l border-slate-100">
+        <div class="text-2xl sm:text-3xl font-display font-black text-brand-blue">+7 Anos</div>
+        <p class="text-xs sm:text-sm font-medium text-slate-500 mt-1">De tradição em Pindamonhangaba</p>
+      </div>
+      <div class="p-2 lg:border-l border-slate-100">
+        <div class="text-2xl sm:text-3xl font-display font-black text-brand-navy">100%</div>
+        <p class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Ambiente Climatizado e Limpo</p>
+      </div>
+      <div class="p-2 border-l border-slate-100">
+        <div class="text-2xl sm:text-3xl font-display font-black text-brand-blue">Foco Total</div>
+        <p class="text-xs sm:text-sm font-medium text-slate-500 mt-1">Instrutores sempre presentes</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       SOBRE A ACADEMIA & COMUNIDADE
+  ========================================================== -->
+  <section id="sobre" class="py-20 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Imagem do Evento / Comunidade (foto1.png) -->
+        <div class="lg:col-span-6 relative">
+          <div class="relative rounded-3xl overflow-hidden shadow-xl aspect-[16/11] sm:aspect-[4/3] bg-brand-navy border-4 border-white">
+            <img 
+              src="foto1.png" 
+              alt="Evento e comunidade de alunos e equipe da Academia SportFitness" 
+              class="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105"
+              onerror="this.onerror=null; this.src='https://placehold.co/800x600/0F2C59/FFFFFF?text=Evento+Comunidade+SportFitness+(foto1.png)';"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-navy/90 via-brand-navy/20 to-transparent pointer-events-none"></div>
+            <div class="absolute bottom-5 left-5 right-5 sm:bottom-6 sm:left-6 sm:right-6 text-white">
+              <span class="inline-flex items-center gap-1.5 bg-brand-blue text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-lg mb-2 shadow">
+                <i class="fa-solid fa-users"></i> Nossa Família & Eventos
+              </span>
+              <p class="font-display font-bold text-base sm:text-xl leading-snug">
+                Mais de 7 anos reunindo pessoas, superando metas e celebrando conquistas no Cidade Jardim
+              </p>
+            </div>
+          </div>
+          <!-- Card Flutuante Instagram -->
+          <a 
+            href="https://www.instagram.com/sportfacademia/" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="hidden sm:flex items-center gap-3 bg-white p-4 rounded-2xl shadow-lg border border-slate-100 absolute -bottom-6 -right-4 hover:scale-105 transition-transform"
+          >
+            <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-amber-500 via-pink-500 to-purple-600 text-white flex items-center justify-center text-xl">
+              <i class="fa-brands fa-instagram"></i>
+            </div>
+            <div>
+              <p class="text-xs text-slate-500 font-medium">Veja fotos dos nossos eventos</p>
+              <p class="text-sm font-bold text-brand-navy">@sportfacademia</p>
+            </div>
+          </a>
+        </div>
+
+        <!-- Texto Sobre -->
+        <div class="lg:col-span-6">
+          <span class="text-brand-blue font-bold text-sm uppercase tracking-wider">Sobre Nós & Comunidade</span>
+          <h2 class="font-display font-black text-3xl sm:text-4xl text-brand-navy mt-2 mb-6 leading-tight">
+            Muito mais que treino: uma comunidade unida pela saúde e bem-estar
+          </h2>
+          <p class="text-slate-600 leading-relaxed mb-4">
+            Há mais de <strong>7 anos</strong> em Pindamonhangaba, a <strong>Academia SportFitness</strong> construiu uma verdadeira família no bairro Cidade Jardim. Aqui, alunos, instrutores e personais caminham lado a lado, celebrando cada evolução nos treinos diários e em nossos eventos especiais.
+          </p>
+          <p class="text-slate-600 leading-relaxed mb-6">
+            Além do clima acolhedor e participativo — marcado por campanhas como o <strong>Outubro Rosa</strong>, aniversários da academia e confraternizações — investimos continuamente na estrutura, incluindo equipamentos completos e um <strong>big climatizador</strong> para garantir conforto térmico em qualquer estação.
+          </p>
+
+          <div class="grid sm:grid-cols-2 gap-4 pt-2">
+            <div class="flex items-start gap-3 bg-white p-4 rounded-2xl border border-slate-200/70">
+              <div class="w-10 h-10 rounded-xl bg-brand-navy/10 text-brand-navy flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-users"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-brand-navy text-sm">Comunidade Unida</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Eventos, desafios e apoio mútuo todos os dias.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3 bg-white p-4 rounded-2xl border border-slate-200/70">
+              <div class="w-10 h-10 rounded-xl bg-brand-blue/10 text-brand-blue flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-heart-pulse"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-brand-navy text-sm">Atendimento Próximo</h3>
+                <p class="text-xs text-slate-500 mt-0.5">Professores atenciosos e ambiente climatizado.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       DIFERENCIAIS
+  ========================================================== -->
+  <section id="diferenciais" class="py-20 bg-white border-y border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-brand-blue font-bold text-sm uppercase tracking-wider">Por que escolher a SportFitness?</span>
+        <h2 class="font-display font-black text-3xl sm:text-4xl text-brand-navy mt-2 mb-4">
+          Diferenciais aprovados pelos nossos alunos
+        </h2>
+        <p class="text-slate-600">
+          Mais do que equipamentos, entregamos acompanhamento, bem-estar e respeito ao seu investimento.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Card 1 -->
+        <div class="bg-brand-ice rounded-3xl p-7 border border-slate-200/60 hover:border-brand-blue/40 hover:shadow-soft transition-all duration-300 group">
+          <div class="w-14 h-14 rounded-2xl bg-brand-navy text-white flex items-center justify-center text-2xl mb-5 group-hover:bg-brand-blue transition-colors">
+            <i class="fa-solid fa-user-check"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-brand-navy mb-2">Instrutores Atenciosos</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Aqui você não treina sozinho. Nossos professores acompanham sua execução, corrigem posturas e adaptam treinos às suas metas.
+          </p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-brand-ice rounded-3xl p-7 border border-slate-200/60 hover:border-brand-blue/40 hover:shadow-soft transition-all duration-300 group">
+          <div class="w-14 h-14 rounded-2xl bg-brand-navy text-white flex items-center justify-center text-2xl mb-5 group-hover:bg-brand-blue transition-colors">
+            <i class="fa-solid fa-snowflake"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-brand-navy mb-2">Ambiente Climatizado</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Espaço limpo, organizado e equipado com um big climatizador para manter o salão sempre fresco e agradável durante o treino.
+          </p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-brand-ice rounded-3xl p-7 border border-slate-200/60 hover:border-brand-blue/40 hover:shadow-soft transition-all duration-300 group">
+          <div class="w-14 h-14 rounded-2xl bg-brand-navy text-white flex items-center justify-center text-2xl mb-5 group-hover:bg-brand-blue transition-colors">
+            <i class="fa-solid fa-wallet"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-brand-navy mb-2">Cabe no Seu Bolso</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Mensalidade justa e transparente. Acreditamos que cuidar da saúde e ter qualidade de vida deve ser acessível para todos.
+          </p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-brand-ice rounded-3xl p-7 border border-slate-200/60 hover:border-brand-blue/40 hover:shadow-soft transition-all duration-300 group">
+          <div class="w-14 h-14 rounded-2xl bg-brand-navy text-white flex items-center justify-center text-2xl mb-5 group-hover:bg-brand-blue transition-colors">
+            <i class="fa-solid fa-ribbon"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg text-brand-navy mb-2">Comunidade & Eventos</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Participação ativa em causas sociais como o Outubro Rosa, aniversários da academia e ações que motivam você a não desistir.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       HORÁRIOS DE FUNCIONAMENTO INTERATIVOS
+  ========================================================== -->
+  <section id="horarios" class="py-20 lg:py-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <span class="text-brand-blue font-bold text-sm uppercase tracking-wider">Planeje seu Treino</span>
+        <h2 class="font-display font-black text-3xl sm:text-4xl text-brand-navy mt-2 mb-4">
+          Horários de Funcionamento
+        </h2>
+        <p class="text-slate-600">
+          Confira nossos turnos de atendimento e o status em tempo real da academia.
+        </p>
+      </div>
+
+      <!-- Painel Interativo de Horários -->
+      <div class="bg-white rounded-3xl shadow-soft border border-slate-200/80 overflow-hidden">
+        
+        <!-- Cabeçalho Dinâmico (Verifica hora real do dispositivo) -->
+        <div id="live-clock-banner" class="bg-brand-navy text-white p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-4 text-center md:text-left">
+            <div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center text-2xl text-blue-300 shrink-0 mx-auto md:mx-0">
+              <i class="fa-regular fa-clock"></i>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5">
+                <h3 class="font-display font-bold text-lg sm:text-xl">Status em Tempo Real</h3>
+                <span id="live-status-pill" class="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-slate-700 text-white">
+                  Carregando...
+                </span>
+              </div>
+              <p id="live-status-message" class="text-sm text-blue-100 mt-1">
+                Verificando o horário local...
+              </p>
+            </div>
+          </div>
+          <div class="text-center md:text-right bg-white/10 px-4 py-2.5 rounded-2xl border border-white/15 shrink-0">
+            <span class="text-[11px] uppercase tracking-wider text-blue-200 block">Horário Local</span>
+            <span id="current-time-display" class="font-display font-black text-xl tracking-wide">--:--</span>
+          </div>
+        </div>
+
+        <!-- Grade de Dias -->
+        <div class="p-6 sm:p-8 divide-y divide-slate-100">
+          
+          <!-- Segunda a Sexta -->
+          <div id="row-weekdays" class="py-5 first:pt-0 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl px-3 transition-colors">
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-brand-navy/10 text-brand-navy flex items-center justify-center font-bold">
+                <i class="fa-solid fa-calendar-week"></i>
+              </div>
+              <div>
+                <h4 class="font-display font-bold text-brand-navy text-base sm:text-lg">Segunda a Sexta-feira</h4>
+                <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-amber-700 bg-amber-50 border border-amber-200/80 px-2.5 py-0.5 rounded-lg mt-1">
+                  <i class="fa-solid fa-circle-info"></i> Intervalo de almoço: fechamos das 12h às 14h
+                </span>
+              </div>
+            </div>
+            <div class="flex flex-wrap sm:flex-col items-start sm:items-end gap-1.5 pl-13 sm:pl-0">
+              <span class="inline-flex items-center gap-2 font-bold text-brand-navy bg-brand-ice px-3.5 py-1.5 rounded-xl border border-slate-200 text-sm">
+                <i class="fa-regular fa-sun text-amber-500"></i> Manhã: 06h00 às 12h00
+              </span>
+              <span class="inline-flex items-center gap-2 font-bold text-brand-navy bg-brand-ice px-3.5 py-1.5 rounded-xl border border-slate-200 text-sm">
+                <i class="fa-regular fa-moon text-brand-blue"></i> Tarde/Noite: 14h00 às 22h00
+              </span>
+            </div>
+          </div>
+
+          <!-- Sábado -->
+          <div id="row-saturday" class="py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl px-3 transition-colors">
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-brand-blue/10 text-brand-blue flex items-center justify-center font-bold">
+                <i class="fa-solid fa-calendar-day"></i>
+              </div>
+              <div>
+                <h4 class="font-display font-bold text-brand-navy text-base sm:text-lg">Sábado</h4>
+                <p class="text-xs text-slate-500">Turno único especial de fim de semana</p>
+              </div>
+            </div>
+            <div class="pl-13 sm:pl-0">
+              <span class="inline-flex items-center gap-2 font-bold text-brand-navy bg-brand-ice px-3.5 py-1.5 rounded-xl border border-slate-200 text-sm">
+                <i class="fa-regular fa-clock text-brand-blue"></i> 08h00 às 12h00
+              </span>
+            </div>
+          </div>
+
+          <!-- Domingo -->
+          <div id="row-sunday" class="py-5 last:pb-0 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl px-3 transition-colors">
+            <div class="flex items-center gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-400 flex items-center justify-center font-bold">
+                <i class="fa-solid fa-bed"></i>
+              </div>
+              <div>
+                <h4 class="font-display font-bold text-slate-700 text-base sm:text-lg">Domingo</h4>
+                <p class="text-xs text-slate-400">Descanso e recuperação muscular</p>
+              </div>
+            </div>
+            <div class="pl-13 sm:pl-0">
+              <span class="inline-flex items-center gap-1.5 font-bold text-rose-600 bg-rose-50 border border-rose-200/70 px-3.5 py-1.5 rounded-xl text-sm">
+                <i class="fa-solid fa-lock"></i> Fechado
+              </span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MODALIDADES E PLANOS
+  ========================================================== -->
+  <section id="modalidades" class="py-20 bg-brand-navy text-white relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#ffffff_1px,transparent_1px)] [background-size:20px_20px]"></div>
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="text-blue-300 font-bold text-sm uppercase tracking-wider">Treine do Seu Jeito</span>
+        <h2 class="font-display font-black text-3xl sm:text-4xl mt-2 mb-4">
+          Modalidades e Acompanhamento
+        </h2>
+        <p class="text-blue-100">
+          Estrutura completa com planos acessíveis para você começar hoje mesmo sem pesar no orçamento.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Card 1 -->
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-8 flex flex-col justify-between hover:bg-white/15 transition-all">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-brand-blue text-white flex items-center justify-center text-2xl mb-6 shadow-lg">
+              <i class="fa-solid fa-dumbbell"></i>
+            </div>
+            <h3 class="font-display font-bold text-2xl mb-3">Musculação Completa</h3>
+            <p class="text-sm text-blue-100 leading-relaxed mb-6">
+              Treinos de hipertrofia, emagrecimento, fortalecimento e condicionamento físico com aparelhos completos e pesos livres.
+            </p>
+            <ul class="space-y-2.5 text-sm text-slate-200 mb-8">
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Livre acesso nos horários de funcionamento</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Ficha de treino personalizada</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Ambiente climatizado</li>
+            </ul>
+          </div>
+          <a 
+            href="https://wa.me/5512992181576?text=Ol%C3%A1!%20Gostaria%20de%20saber%20os%20valores%20da%20Muscula%C3%A7%C3%A3o%20na%20SportFitness." 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="w-full inline-flex items-center justify-center gap-2 bg-white text-brand-navy hover:bg-blue-50 font-bold py-3.5 px-5 rounded-xl transition-colors"
+          >
+            <span>Consultar Mensalidade</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </a>
+        </div>
+
+        <!-- Card 2 (Destaque) -->
+        <div class="bg-white text-brand-slate rounded-3xl p-8 flex flex-col justify-between shadow-2xl relative transform md:-translate-y-2 border-4 border-brand-blue">
+          <span class="absolute -top-4 left-1/2 -translate-x-1/2 bg-brand-blue text-white text-xs font-extrabold uppercase tracking-wider px-4 py-1 rounded-full shadow">
+            Mais Procurado
+          </span>
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-brand-navy text-white flex items-center justify-center text-2xl mb-6 shadow-md">
+              <i class="fa-solid fa-person-running"></i>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-brand-navy mb-3">Acompanhamento Próximo</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-6">
+              Ideal para quem busca resultados consistentes com suporte constante dos nossos instrutores e personais em sala.
+            </p>
+            <ul class="space-y-2.5 text-sm text-slate-700 mb-8">
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-blue"></i> Correção postural e técnica</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-blue"></i> Adaptação para iniciantes</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-brand-blue"></i> Evolução periódica de cargas</li>
+            </ul>
+          </div>
+          <a 
+            href="https://wa.me/5512992181576?text=Ol%C3%A1!%20Quero%20agendar%20uma%20aula%20experimental%20na%20Academia%20SportFitness!" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="w-full inline-flex items-center justify-center gap-2 bg-brand-navy hover:bg-brand-blue text-white font-bold py-3.5 px-5 rounded-xl shadow-glow transition-colors"
+          >
+            <i class="fa-brands fa-whatsapp text-lg text-emerald-400"></i>
+            <span>Agendar Aula Grátis</span>
+          </a>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-8 flex flex-col justify-between hover:bg-white/15 transition-all">
+          <div>
+            <div class="w-14 h-14 rounded-2xl bg-brand-blue text-white flex items-center justify-center text-2xl mb-6 shadow-lg">
+              <i class="fa-solid fa-clipboard-check"></i>
+            </div>
+            <h3 class="font-display font-bold text-2xl mb-3">Avaliação & Metas</h3>
+            <p class="text-sm text-blue-100 leading-relaxed mb-6">
+              Comece com o pé direito entendendo seu ponto de partida e definindo um cronograma realista para sua qualidade de vida.
+            </p>
+            <ul class="space-y-2.5 text-sm text-slate-200 mb-8">
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Anamnese e histórico físico</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Planejamento por objetivo</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Planos mensais e recorrentes</li>
+            </ul>
+          </div>
+          <a 
+            href="https://wa.me/5512992181576?text=Ol%C3%A1!%20Gostaria%20de%20informa%C3%A7%C3%B5es%20sobre%20matr%C3%ADcula%20e%20planos." 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="w-full inline-flex items-center justify-center gap-2 bg-white text-brand-navy hover:bg-blue-50 font-bold py-3.5 px-5 rounded-xl transition-colors"
+          >
+            <span>Tirar Dúvidas</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       AVALIAÇÕES REAIS DO GOOGLE (4,9 ★)
+  ========================================================== -->
+  <section id="avaliacoes" class="py-20 lg:py-24 bg-brand-ice">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+        <div>
+          <span class="text-brand-blue font-bold text-sm uppercase tracking-wider">Prova Social Real</span>
+          <h2 class="font-display font-black text-3xl sm:text-4xl text-brand-navy mt-2">
+            O que nossos alunos dizem no Google
+          </h2>
+        </div>
+
+        <!-- Selo Resumo Google -->
+        <div class="bg-white px-6 py-4 rounded-2xl shadow-soft border border-slate-200/80 flex items-center gap-4 self-start md:self-auto">
+          <div class="text-3xl font-display font-black text-brand-navy">4,9</div>
+          <div>
+            <div class="flex text-amber-400 text-sm gap-0.5">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+            <p class="text-xs font-semibold text-slate-500 mt-0.5">Baseado em 77 avaliações no Google</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cards de Depoimentos Reais -->
+      <div class="grid md:grid-cols-3 gap-6">
+        
+        <!-- Avaliação 1: Radamés -->
+        <div class="bg-white rounded-3xl p-7 shadow-soft border border-slate-100 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex text-amber-400 text-sm gap-1">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <span class="text-xs font-medium text-slate-400">Avaliação Google</span>
+            </div>
+            <p class="text-slate-600 text-sm leading-relaxed italic mb-6">
+              "Muito boa a academia, ótima localização, personais muito atenciosos, ambiente limpo, e o melhor de tudo, mensalidade top que cabe no nosso bolso!"
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+            <div class="w-10 h-10 rounded-full bg-brand-navy text-white font-display font-bold flex items-center justify-center text-sm">
+              R
+            </div>
+            <div>
+              <h4 class="font-bold text-brand-navy text-sm">Radamés</h4>
+              <p class="text-xs text-slate-400">Aluno SportFitness</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Avaliação 2: Jordana Nogueira -->
+        <div class="bg-white rounded-3xl p-7 shadow-soft border border-slate-100 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex text-amber-400 text-sm gap-1">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <span class="text-xs font-medium text-slate-400">Local Guide • Google</span>
+            </div>
+            <p class="text-slate-600 text-sm leading-relaxed italic mb-6">
+              "Ótima academia! Mateus está sempre investindo, agora com um big climatizador a academia está bem fresquinha, acabou o calorão."
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+            <div class="w-10 h-10 rounded-full bg-brand-blue text-white font-display font-bold flex items-center justify-center text-sm">
+              JN
+            </div>
+            <div>
+              <h4 class="font-bold text-brand-navy text-sm">Jordana Nogueira</h4>
+              <p class="text-xs text-slate-400">Aluna SportFitness</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Avaliação 3: Destaque da Comunidade -->
+        <div class="bg-white rounded-3xl p-7 shadow-soft border border-slate-100 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <div class="flex text-amber-400 text-sm gap-1">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <span class="text-xs font-medium text-slate-400">Avaliação Google</span>
+            </div>
+            <p class="text-slate-600 text-sm leading-relaxed italic mb-6">
+              "Ótima academia, ambiente legal, bons professores e profissionais. Bons equipamentos, bons instrutores e um lugar muito agradável para alcançar seus objetivos!"
+            </p>
+          </div>
+          <div class="flex items-center gap-3 pt-4 border-t border-slate-100">
+            <div class="w-10 h-10 rounded-full bg-brand-royal text-white font-display font-bold flex items-center justify-center text-sm">
+              SF
+            </div>
+            <div>
+              <h4 class="font-bold text-brand-navy text-sm">Alunos Verificados</h4>
+              <p class="text-xs text-slate-400">77 avaliações no Google Maps</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       LOCALIZAÇÃO E CONTATO
+  ========================================================== -->
+  <section id="localizacao" class="py-20 bg-white border-t border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-stretch">
+        
+        <!-- Informações de Contato -->
+        <div class="lg:col-span-5 flex flex-col justify-between">
+          <div>
+            <span class="text-brand-blue font-bold text-sm uppercase tracking-wider">Onde Estamos</span>
+            <h2 class="font-display font-black text-3xl sm:text-4xl text-brand-navy mt-2 mb-4">
+              Venha nos fazer uma visita
+            </h2>
+            <p class="text-slate-600 text-sm leading-relaxed mb-8">
+              Estamos localizados em ponto de fácil acesso no bairro <strong>Cidade Jardim</strong>, em Pindamonhangaba - SP.
+            </p>
+
+            <div class="space-y-5">
+              <!-- Endereço -->
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-2xl bg-brand-navy/10 text-brand-navy flex items-center justify-center text-lg shrink-0">
+                  <i class="fa-solid fa-location-dot"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-brand-navy text-sm">Endereço Completo</h3>
+                  <p class="text-sm text-slate-600 mt-0.5">
+                    Av. Dr. André Andrade Ribeiro de Almeida, nº 345<br>
+                    Cidade Jardim, Pindamonhangaba - SP, 12424-210
+                  </p>
+                  <span class="inline-block text-[11px] font-mono bg-slate-100 text-slate-600 px-2 py-0.5 rounded mt-1">
+                    Plus Code: 2GV5+5H Pindamonhangaba, SP
+                  </span>
+                </div>
+              </div>
+
+              <!-- Telefone / WhatsApp -->
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-2xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center text-xl shrink-0">
+                  <i class="fa-brands fa-whatsapp"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-brand-navy text-sm">WhatsApp / Telefone</h3>
+                  <a 
+                    href="https://wa.me/5512992181576" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="text-base font-bold text-brand-blue hover:underline mt-0.5 inline-block"
+                  >
+                    (12) 99218-1576
+                  </a>
+                  <p class="text-xs text-slate-500">Atendimento rápido para planos e dúvidas</p>
+                </div>
+              </div>
+
+              <!-- Instagram -->
+              <div class="flex items-start gap-4">
+                <div class="w-11 h-11 rounded-2xl bg-pink-500/10 text-pink-600 flex items-center justify-center text-xl shrink-0">
+                  <i class="fa-brands fa-instagram"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-brand-navy text-sm">Instagram Oficial</h3>
+                  <a 
+                    href="https://www.instagram.com/sportfacademia/" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="text-sm font-bold text-brand-navy hover:text-brand-blue transition-colors mt-0.5 inline-block"
+                  >
+                    @sportfacademia
+                  </a>
+                  <p class="text-xs text-slate-500">Acompanhe novidades, eventos e dicas de treino</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Botões de Ação Localização -->
+          <div class="grid sm:grid-cols-2 gap-3 mt-8 pt-6 border-t border-slate-100">
+            <a 
+              href="https://www.google.com/maps/search/?api=1&query=Av.+Dr.+Andr%C3%A9+Andrade+Ribeiro+de+Almeida,+345+-+Cidade+Jardim,+Pindamonhangaba+-+SP,+12424-210" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 bg-brand-navy hover:bg-brand-blue text-white font-bold text-sm py-3.5 px-4 rounded-xl transition-colors"
+            >
+              <i class="fa-solid fa-diamond-turn-right"></i>
+              <span>Abrir Rotas no Maps</span>
+            </a>
+            <a 
+              href="https://wa.me/5512992181576?text=Ol%C3%A1!%20Gostaria%20de%20agendar%20uma%20visita%20na%20SportFitness." 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm py-3.5 px-4 rounded-xl transition-colors"
+            >
+              <i class="fa-brands fa-whatsapp text-lg"></i>
+              <span>Chamar no WhatsApp</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Mapa Incorporado do Google Maps -->
+        <div class="lg:col-span-7 min-h-[360px] rounded-3xl overflow-hidden shadow-soft border border-slate-200 bg-slate-100 relative">
+          <iframe 
+            title="Mapa Academia SportFitness Pindamonhangaba"
+            src="https://maps.google.com/maps?q=Av.%20Dr.%20Andr%C3%A9%20Andrade%20Ribeiro%20de%20Almeida,%20345%20-%20Cidade%20Jardim,%20Pindamonhangaba%20-%20SP&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+            class="w-full h-full min-h-[360px] border-0" 
+            loading="lazy" 
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       RODAPÉ COMPLETO
+  ========================================================== -->
+  <footer class="bg-brand-navy text-white pt-16 pb-8 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        
+        <!-- Coluna Logo e Slogan -->
+        <div class="md:col-span-5">
+          <div class="flex items-center gap-3.5 mb-4">
+            <div class="w-14 h-14 rounded-full overflow-hidden border-2 border-brand-silver bg-white flex items-center justify-center shrink-0">
+              <img 
+                src="logo.png" 
+                alt="Logo Academia SportFitness" 
+                class="w-full h-full object-cover"
+                onerror="this.style.display='none'; document.getElementById('logo-fallback-footer').classList.remove('hidden');"
+              />
+              <div id="logo-fallback-footer" class="hidden text-center p-1">
+                <span class="font-display font-black text-xs text-brand-navy block leading-none">SPORT</span>
+                <span class="font-display font-bold text-[9px] text-brand-blue block">FITNESS</span>
+              </div>
+            </div>
+            <div>
+              <span class="font-display font-black text-xl tracking-tight block">
+                SPORT<span class="text-blue-300">FITNESS</span>
+              </span>
+              <span class="text-xs text-blue-200">@sportfacademia</span>
+            </div>
+          </div>
+          <p class="text-sm text-blue-100 leading-relaxed max-w-sm mb-5">
+            Promovemos Saúde e Qualidade de vida! Há mais de 7 anos cuidando do bem-estar da comunidade de Pindamonhangaba - SP.
+          </p>
+          <div class="flex items-center gap-3">
+            <a 
+              href="https://www.instagram.com/sportfacademia/" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              aria-label="Instagram SportFitness"
+              class="w-10 h-10 rounded-xl bg-white/10 hover:bg-brand-blue flex items-center justify-center text-lg transition-colors"
+            >
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a 
+              href="https://wa.me/5512992181576" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              aria-label="WhatsApp SportFitness"
+              class="w-10 h-10 rounded-xl bg-white/10 hover:bg-emerald-500 flex items-center justify-center text-lg transition-colors"
+            >
+              <i class="fa-brands fa-whatsapp"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Links Rápidos -->
+        <div class="md:col-span-3">
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-blue-300 mb-4">Navegação</h4>
+          <ul class="space-y-2.5 text-sm text-blue-100">
+            <li><a href="#inicio" class="hover:text-white transition-colors">Início</a></li>
+            <li><a href="#sobre" class="hover:text-white transition-colors">Sobre Nós</a></li>
+            <li><a href="#diferenciais" class="hover:text-white transition-colors">Diferenciais</a></li>
+            <li><a href="#horarios" class="hover:text-white transition-colors">Horários</a></li>
+            <li><a href="#avaliacoes" class="hover:text-white transition-colors">Avaliações (4,9 ★)</a></li>
+            <li><a href="#localizacao" class="hover:text-white transition-colors">Localização</a></li>
+          </ul>
+        </div>
+
+        <!-- Horários Resumo -->
+        <div class="md:col-span-4">
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-blue-300 mb-4">Horários de Atendimento</h4>
+          <ul class="space-y-2 text-sm text-blue-100">
+            <li class="flex justify-between">
+              <span>Seg. a Sex. (Manhã):</span>
+              <span class="font-semibold text-white">06h às 12h</span>
+            </li>
+            <li class="flex justify-between">
+              <span>Seg. a Sex. (Tarde/Noite):</span>
+              <span class="font-semibold text-white">14h às 22h</span>
+            </li>
+            <li class="flex justify-between">
+              <span>Sábado:</span>
+              <span class="font-semibold text-white">08h às 12h</span>
+            </li>
+            <li class="flex justify-between text-blue-300/80">
+              <span>Domingo:</span>
+              <span>Fechado</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Copyright -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-blue-200/80">
+        <p>&copy; <span id="current-year"></span> Academia SportFitness. Todos os direitos reservados.</p>
+        <p>Av. Dr. André Andrade Ribeiro de Almeida, 345 - Cidade Jardim, Pindamonhangaba - SP</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       BOTÃO FLUTUANTE DO WHATSAPP
+  ========================================================== -->
+  <a 
+    href="https://wa.me/5512992181576?text=Ol%C3%A1!%20Gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20Academia%20SportFitness." 
+    target="_blank" 
+    rel="noopener noreferrer"
+    aria-label="Conversar no WhatsApp com a Academia SportFitness"
+    class="fixed bottom-5 right-5 z-50 group flex items-center gap-2.5 bg-emerald-500 hover:bg-emerald-600 text-white p-3.5 sm:px-5 sm:py-3.5 rounded-full shadow-2xl shadow-emerald-950/40 transition-all duration-300 hover:scale-105"
+  >
+    <i class="fa-brands fa-whatsapp text-2xl sm:text-3xl"></i>
+    <span class="hidden sm:inline font-bold text-sm pr-1">Fale Conosco</span>
+  </a>
+
+  <!-- =========================================================
+       JAVASCRIPT: MENU MOBILE + STATUS EM TEMPO REAL
+  ========================================================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Atualiza o ano no rodapé
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+
+      // 2. Controle do Menu Mobile
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+        const icon = mobileMenuBtn.querySelector('i');
+        if (mobileMenu.classList.contains('hidden')) {
+          icon.classList.remove('fa-xmark');
+          icon.classList.add('fa-bars');
+        } else {
+          icon.classList.remove('fa-bars');
+          icon.classList.add('fa-xmark');
+        }
+      });
+
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          const icon = mobileMenuBtn.querySelector('i');
+          icon.classList.remove('fa-xmark');
+          icon.classList.add('fa-bars');
+        });
+      });
+
+      // 3. Verificador Dinâmico de Horário de Funcionamento
+      // Regras oficiais (@sportfacademia):
+      // Seg (1) a Sex (5): 06:00 às 12:00 e 14:00 às 22:00 (intervalo 12:00 às 14:00)
+      // Sábado (6): 08:00 às 12:00
+      // Domingo (0): Fechado
+      function updateGymStatus() {
+        const now = new Date();
+        const day = now.getDay(); // 0 = Domingo, 1..5 = Seg-Sex, 6 = Sábado
+        const hours = now.getHours();
+        const minutes = now.getMinutes();
+        const currentMinutes = hours * 60 + minutes;
+
+        // Formata relógio local
+        const formattedTime = `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`;
+        const timeDisplay = document.getElementById('current-time-display');
+        if (timeDisplay) timeDisplay.textContent = formattedTime;
+
+        let isOpen = false;
+        let badgeText = '';
+        let detailMessage = '';
+        let isLunchBreak = false;
+
+        // Destaca linha do dia atual na tabela
+        const rowWeekdays = document.getElementById('row-weekdays');
+        const rowSaturday = document.getElementById('row-saturday');
+        const rowSunday = document.getElementById('row-sunday');
+        [rowWeekdays, rowSaturday, rowSunday].forEach(el => el && el.classList.remove('bg-blue-50/70'));
+
+        if (day >= 1 && day <= 5) {
+          // Segunda a Sexta
+          if (rowWeekdays) rowWeekdays.classList.add('bg-blue-50/70');
+          const morningOpen = 6 * 60;   // 06:00
+          const morningClose = 12 * 60; // 12:00
+          const eveningOpen = 14 * 60;  // 14:00
+          const eveningClose = 22 * 60; // 22:00
+
+          if (currentMinutes >= morningOpen && currentMinutes < morningClose) {
+            isOpen = true;
+            badgeText = 'ABERTA AGORA';
+            detailMessage = 'Turno da manhã em funcionamento • Fecha às 12h00 para almoço.';
+          } else if (currentMinutes >= morningClose && currentMinutes < eveningOpen) {
+            isOpen = false;
+            isLunchBreak = true;
+            badgeText = 'INTERVALO DE ALMOÇO';
+            detailMessage = 'Fechada no momento (12h às 14h) • Reabre hoje às 14h00!';
+          } else if (currentMinutes >= eveningOpen && currentMinutes < eveningClose) {
+            isOpen = true;
+            badgeText = 'ABERTA AGORA';
+            detailMessage = 'Turno da tarde/noite em funcionamento • Aberta até às 22h00.';
+          } else if (currentMinutes < morningOpen) {
+            isOpen = false;
+            badgeText = 'FECHADA NO MOMENTO';
+            detailMessage = 'Abriremos hoje às 06h00 da manhã.';
+          } else {
+            isOpen = false;
+            badgeText = 'FECHADA NO MOMENTO';
+            detailMessage = day === 5 
+              ? 'Expediente encerrado • Amanhã (Sábado) abrimos às 08h00.' 
+              : 'Expediente encerrado • Amanhã abrimos às 06h00.';
+          }
+        } else if (day === 6) {
+          // Sábado
+          if (rowSaturday) rowSaturday.classList.add('bg-blue-50/70');
+          const satOpen = 8 * 60;   // 08:00
+          const satClose = 12 * 60; // 12:00
+
+          if (currentMinutes >= satOpen && currentMinutes < satClose) {
+            isOpen = true;
+            badgeText = 'ABERTA AGORA';
+            detailMessage = 'Funcionamento de Sábado • Aberta até às 12h00.';
+          } else if (currentMinutes < satOpen) {
+            isOpen = false;
+            badgeText = 'FECHADA NO MOMENTO';
+            detailMessage = 'Abriremos hoje (Sábado) às 08h00.';
+          } else {
+            isOpen = false;
+            badgeText = 'FECHADA NO MOMENTO';
+            detailMessage = 'Expediente de Sábado encerrado • Retornamos Segunda-feira às 06h00.';
+          }
+        } else {
+          // Domingo
+          if (rowSunday) rowSunday.classList.add('bg-blue-50/70');
+          isOpen = false;
+          badgeText = 'FECHADA HOJE (DOMINGO)';
+          detailMessage = 'Voltamos com tudo na Segunda-feira às 06h00!';
+        }
+
+        // Atualiza elementos visuais no Hero e na Seção de Horários
+        const heroBadge = document.getElementById('hero-status-badge');
+        const heroDetail = document.getElementById('hero-status-detail');
+        const livePill = document.getElementById('live-status-pill');
+        const liveMsg = document.getElementById('live-status-message');
+
+        if (isOpen) {
+          if (heroBadge) {
+            heroBadge.className = 'inline-flex items-center gap-1.5 text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
+            heroBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> ${badgeText}`;
+          }
+          if (livePill) {
+            livePill.className = 'inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-emerald-500 text-white shadow';
+            livePill.innerHTML = `<span class="w-2 h-2 rounded-full bg-white animate-pulse"></span> ${badgeText}`;
+          }
+        } else if (isLunchBreak) {
+          if (heroBadge) {
+            heroBadge.className = 'inline-flex items-center gap-1.5 text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30';
+            heroBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span> ${badgeText}`;
+          }
+          if (livePill) {
+            livePill.className = 'inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-amber-500 text-white shadow';
+            livePill.innerHTML = `<span class="w-2 h-2 rounded-full bg-white"></span> ${badgeText}`;
+          }
+        } else {
+          if (heroBadge) {
+            heroBadge.className = 'inline-flex items-center gap-1.5 text-xs font-extrabold px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/30';
+            heroBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-rose-400"></span> ${badgeText}`;
+          }
+          if (livePill) {
+            livePill.className = 'inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-rose-500 text-white shadow';
+            livePill.innerHTML = `<span class="w-2 h-2 rounded-full bg-white"></span> ${badgeText}`;
+          }
+        }
+
+        if (heroDetail) heroDetail.textContent = detailMessage;
+        if (liveMsg) liveMsg.textContent = detailMessage;
+      }
+
+      updateGymStatus();
+      setInterval(updateGymStatus, 30000); // Atualiza a cada 30 segundos
+    });
+  </script>
+</body>
+</html>
